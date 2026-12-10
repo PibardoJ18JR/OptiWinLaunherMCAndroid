@@ -34,7 +34,8 @@ object GameSettings : SettingsRegistry() {
     /**
      * 版本自定义信息
      */
-    val versionCustomInfo = stringSetting("versionCustomInfo", "${BuildKeys.LAUNCHER_IDENTIFIER}[zl_version]")
+    val jvmArgs = stringSetting("jvmArgs", "-XX:+UseG1GC -XX:+UnlockExperimentalVMOptions -XX:G1NewSizePercent=20 -XX:G1MaxNewSizePercent=40 -XX:G1HeapRegionSize=32M -XX:G1ReservePercent=20")
+    
 
     /**
      * 启动器的Java环境
@@ -54,7 +55,8 @@ object GameSettings : SettingsRegistry() {
     /**
      * 自定义Jvm启动参数
      */
-    val jvmArgs = stringSetting("jvmArgs", "")
+    val jvmArgs = stringSetting("jvmArgs", "-XX:+UseG1GC -XX:+UnlockExperimentalVMOptions -XX:G1NewSizePercent=20 -XX:G1MaxNewSizePercent=40 -XX:G1HeapRegionSize=32M -XX:G1ReservePercent=20")
+    
 
     /**
      * 已禁用的原生库插件列表
