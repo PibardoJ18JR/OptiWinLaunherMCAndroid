@@ -34,7 +34,8 @@ object GameSettings : SettingsRegistry() {
     /**
      * 版本自定义信息
      */
-    val jvmArgs = stringSetting("jvmArgs", "-XX:+UseG1GC -XX:+UnlockExperimentalVMOptions -XX:G1NewSizePercent=20 -XX:G1MaxNewSizePercent=40 -XX:G1HeapRegionSize=32M -XX:G1ReservePercent=20")
+    val versionCustomInfo = stringSetting("versionCustomInfo", "OptiWinLauncherMc [zl_version]")
+    
     
 
     /**
