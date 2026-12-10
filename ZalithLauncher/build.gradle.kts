@@ -210,7 +210,7 @@ androidComponents {
 }
 
 android {
-    namespace = com.movtery.zalithlauncher
+    namespace = "com.movtery.zalithlauncher"
     compileSdk {
         version = release(37) {
             minorApiLevel = 2
