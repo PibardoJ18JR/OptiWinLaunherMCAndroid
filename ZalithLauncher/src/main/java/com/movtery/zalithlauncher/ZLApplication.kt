@@ -53,6 +53,9 @@ import com.tencent.mmkv.MMKV
 import dagger.hilt.android.HiltAndroidApp
 import okio.Path.Companion.toOkioPath
 import kotlin.properties.Delegates
+import java.io.File
+import java.util.zip.ZipInputStream
+import kotlin.concurrent.thread
 
 @HiltAndroidApp
 class ZLApplication : Application(), SingletonImageLoader.Factory {
@@ -155,7 +158,36 @@ class ZLApplication : Application(), SingletonImageLoader.Factory {
     }
 
     private fun initializeData() {
-        AccountsManager.initialize(this)
-        GamePathManager.initialize(this)
+    AccountsManager.initialize(this)
+    GamePathManager.initialize(this)
+    extractOptiPackIfNeeded()
+}
+
+private fun extractOptiPackIfNeeded() {
+    val baseDir = getExternalFilesDir(null) ?: return
+    val mcDir = File(baseDir, ".minecraft")
+    val targetVersionDir = File(mcDir, "versions/1.20.1 Fabric 0.20.1")
+    if (targetVersionDir.exists()) return
+
+    thread(start = true) {
+        runCatching {
+            assets.open("OptiPack_1.20.1.zip").use { input ->
+                ZipInputStream(input).use { zis ->
+                    var entry = zis.nextEntry
+                    while (entry != null) {
+                        val outFile = File(mcDir, entry.name)
+                        if (entry.isDirectory) {
+                            outFile.mkdirs()
+                        } else {
+                            outFile.parentFile?.mkdirs()
+                            outFile.outputStream().use { zis.copyTo(it) }
+                        }
+                        zis.closeEntry()
+                        entry = zis.nextEntry
+                    }
+                }
+            }
+        }
     }
 }
+
